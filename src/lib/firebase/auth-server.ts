@@ -78,14 +78,15 @@ type IdentityToken = {
   displayName?: string
 }
 
+/**
+ * Identify the administrator using the authenticated Firebase email.
+ * The Firebase ID token/session must still be verified by the Admin SDK.
+ */
 export const isAdminToken = (token: {
-  admin?: unknown
-  email?: string
-  email_verified?: boolean
+  email?: string | null
 }) =>
-  token.admin === true &&
-  token.email_verified === true &&
-  token.email?.toLowerCase() === ADMIN_EMAIL
+  typeof token.email === 'string' &&
+  token.email.trim().toLowerCase() === ADMIN_EMAIL.trim().toLowerCase()
 
 /** Verify credentials with Firebase Auth and create an HTTP-only session. */
 export async function signIn(email: string, password: string) {
