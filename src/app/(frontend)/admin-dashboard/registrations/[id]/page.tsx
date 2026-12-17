@@ -6,7 +6,7 @@ import type { ReactNode } from 'react'
 import { RegistrationActions } from '@/components/admin/RegistrationActions'
 import { Badge, Card, PageHeader, payTone } from '@/components/admin/ui'
 import { requireAdmin } from '@/lib/admin-auth'
-import { SYMPTOM_LABELS, fmtDate, getDB, regStatus, shortId } from '@/lib/admin-data'
+import { SYMPTOM_LABELS, findRegistrationById, fmtDate, regStatus, shortId } from '@/lib/admin-data'
 
 const Row = ({ label, children }: { label: string; children: ReactNode }) => (
   <div className="grid gap-1 border-b border-[#284c3c]/10 py-2.5 text-sm sm:grid-cols-[220px_1fr]">
@@ -19,8 +19,7 @@ const yes = (v?: boolean | null) => (v ? <Badge tone="green">Yes</Badge> : <Badg
 export default async function RegistrationDetail({ params }: { params: Promise<{ id: string }> }) {
   await requireAdmin()
   const { id } = await params
-  const payload = await getDB()
-  const r = await payload.findByID({ collection: 'registrations', id, depth: 1, overrideAccess: true }).catch(() => null)
+  const r = await findRegistrationById(id)
   if (!r) notFound()
   const pkg = typeof r.selectedPackage === 'object' ? r.selectedPackage : null
   const status = regStatus(r)
@@ -45,7 +44,7 @@ export default async function RegistrationDetail({ params }: { params: Promise<{
         </dl></Card>
         <Card title="Medical and safety information"><dl>
           <Row label="Medical clearance confirmed">{yes(r.medicalClearance)}</Row>
-          <Row label="Emergency symptoms selection">{SYMPTOM_LABELS[r.emergencySymptoms] ?? r.emergencySymptoms}</Row>
+          <Row label="Emergency symptoms selection">{r.emergencySymptoms ? (SYMPTOM_LABELS[r.emergencySymptoms] ?? r.emergencySymptoms) : '—'}</Row>
         </dl>
           <p className="mt-3 text-xs text-[#718078]">Only fields collected by the registration form are shown. Confidential: do not share.</p>
         </Card>

@@ -33,7 +33,7 @@ export async function GET(request: Request) {
       r.whatsappMembership === 'confirmed' ? 'Confirmed' : 'Not confirmed',
     ]
     if (sensitive) Object.assign(r, await getMedical(String(r.id)))
-    if (sensitive) row.push(r.medicalClearance ? 'Yes' : 'No', SYMPTOM_LABELS[r.emergencySymptoms] ?? r.emergencySymptoms, r.privacyConsent ? 'Yes' : 'No')
+    if (sensitive) row.push(r.medicalClearance ? 'Yes' : 'No', (r.emergencySymptoms ? (SYMPTOM_LABELS[r.emergencySymptoms] ?? r.emergencySymptoms) : '—'), r.privacyConsent ? 'Yes' : 'No')
     ws.addRow(row.map(safe))
   }
   ws.columns.forEach((c) => (c.width = 22))

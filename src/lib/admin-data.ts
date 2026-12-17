@@ -14,7 +14,13 @@ export type Registration = {
   email?: string | null
   city: string
   packageName?: string | null
-  selectedPackage?: string | null
+  selectedPackage?: string | {
+    id: string
+    name?: string | null
+    duration?: string | null
+    timing?: string | null
+    description?: string | null
+  } | null
   amount?: number | null
   createdAt?: string | null
   registrationStatus?: 'completed' | 'cancelled' | null
@@ -26,6 +32,8 @@ export type Registration = {
   medicalClearance?: boolean
   emergencySymptoms?: string
   privacyConsent?: boolean
+  whatsappConsentWithdrawnAt?: string | null
+  customer?: { id: string; email?: string | null; name?: string | null } | null
 }
 
 export type RegFilters = {
@@ -81,15 +89,46 @@ export function buildWhere(filters: RegFilters): Where {
   return and.length ? { and } : {}
 }
 
-export async function findRegistrations(filters: RegFilters, options: { limit?: number; page?: number } = {}) {
-  return firestoreDB.find({
+export type RegistrationPage = {
+  docs: Registration[]
+  totalDocs: number
+  totalPages: number
+  page: number
+  hasNextPage: boolean
+  hasPrevPage: boolean
+}
+
+/** Typed Firestore adapter for registration pages. Firestore's compatibility layer
+ * returns generic documents; these records are normalized with an `id` by `plain()`.
+ */
+export async function findRegistrations(
+  filters: RegFilters,
+  options: { limit?: number; page?: number; select?: Record<string, boolean> } = {},
+): Promise<RegistrationPage> {
+  const result = await firestoreDB.find({
     collection: 'registrations',
     where: buildWhere(filters),
     sort: filters.sort === 'oldest' ? 'createdAt' : '-createdAt',
     limit: options.limit ?? PAGE_SIZE,
     page: options.page ?? Math.max(1, Number(filters.page) || 1),
     depth: 0,
+    select: options.select,
   })
+  return { ...result, docs: result.docs as unknown as Registration[] }
+}
+
+export async function findRegistrationById(id: string): Promise<Registration | null> {
+  try {
+    const record = await firestoreDB.findByID({
+      collection: 'registrations',
+      id,
+      depth: 1,
+      overrideAccess: true,
+    })
+    return record as unknown as Registration
+  } catch {
+    return null
+  }
 }
 
 export const shortId = (record: Pick<Registration, 'registrationCode' | 'id'>) =>

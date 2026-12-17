@@ -2,20 +2,21 @@ import Link from 'next/link'
 
 import { Card, Empty, PageHeader, btnCls, inputCls } from '@/components/admin/ui'
 import { requireAdmin } from '@/lib/admin-auth'
-import { fmtDate, getDB } from '@/lib/admin-data'
+import { findRegistrations, fmtDate, getDB, type Registration } from '@/lib/admin-data'
 
 export default async function ParticipantsPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
   await requireAdmin()
   const q = ((await searchParams).q ?? '').trim().toLowerCase().slice(0, 100)
   const payload = await getDB()
   const [regs, accounts] = await Promise.all([
-    payload.find({ collection: 'registrations', sort: '-createdAt', limit: 2000, depth: 0, overrideAccess: true, select: { fullName: true, mobile: true, email: true, city: true, packageName: true, createdAt: true } }),
+    findRegistrations({}, { limit: 2000, page: 1, select: { fullName: true, mobile: true, email: true, city: true, packageName: true, createdAt: true } }),
     payload.count({ collection: 'users', overrideAccess: true }),
   ])
   // A participant is identified by mobile number across their registrations.
-  const map = new Map<string, { name: string; mobile: string; email?: string | null; city: string; items: typeof regs.docs }>()
+  type Participant = { name: string; mobile: string; email?: string | null; city: string; items: Registration[] }
+  const map = new Map<string, Participant>()
   for (const r of regs.docs) {
-    const entry = map.get(r.mobile) ?? { name: r.fullName, mobile: r.mobile, email: r.email, city: r.city, items: [] }
+    const entry = map.get(r.mobile) ?? { name: r.fullName, mobile: r.mobile, email: r.email, city: r.city, items: [] as Registration[] }
     entry.items.push(r)
     map.set(r.mobile, entry)
   }

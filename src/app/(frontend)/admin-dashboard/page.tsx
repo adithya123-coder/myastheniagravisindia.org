@@ -3,7 +3,7 @@ import Link from 'next/link'
 
 import { Badge, Card, Empty, PageHeader, StatCard, payTone } from '@/components/admin/ui'
 import { requireAdmin } from '@/lib/admin-auth'
-import { fmtDate, getDB, regStatus, shortId } from '@/lib/admin-data'
+import { findRegistrations, fmtDate, getDB, regStatus, shortId } from '@/lib/admin-data'
 
 export default async function OverviewPage() {
   await requireAdmin()
@@ -19,7 +19,7 @@ export default async function OverviewPage() {
     }),
     count('registrations', { paymentStatus: { equals: 'pending' } }),
     count('class-packages', { active: { equals: true } }),
-    payload.find({ collection: 'registrations', sort: '-createdAt', limit: 6, depth: 0, overrideAccess: true }),
+    findRegistrations({}, { limit: 6, page: 1 }),
   ])
   return (
     <>
