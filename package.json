@@ -1,33 +1,29 @@
 {
-  "name": "figma-make-app",
+  "name": "steady-within",
   "private": true,
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "NODE_OPTIONS=\"${NODE_OPTIONS:-} --no-deprecation\" next dev --port ${PORT:-3000} --hostname ${FIGMA_DEV_SERVER_HOST:-0.0.0.0}",
-    "build": "NODE_OPTIONS=\"${NODE_OPTIONS:-} --no-deprecation\" payload build",
-    "start": "NODE_OPTIONS=\"${NODE_OPTIONS:-} --no-deprecation\" next start",
+    "dev": "next dev --hostname 0.0.0.0",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "node --experimental-strip-types --test tests/unit.test.mjs tests/migration-planner.test.mjs",
+    "test:routes": "firebase emulators:exec --config firebase/firebase.json --only auth,firestore --project demo-steady \"node --experimental-strip-types --test tests/routes.test.mjs\"",
+    "test:emulator": "firebase emulators:exec --config firebase/firebase.json --only auth,firestore --project demo-steady \"node --experimental-strip-types --test tests/auth.emulator.test.mjs tests/firestore.rules.test.mjs\"",
     "format": "oxfmt",
-    "generate:importmap": "NODE_OPTIONS=\"${NODE_OPTIONS:-} --no-deprecation\" payload generate:importmap",
-    "generate:types": "NODE_OPTIONS=\"${NODE_OPTIONS:-} --no-deprecation\" payload generate:types",
-    "payload": "NODE_OPTIONS=\"${NODE_OPTIONS:-} --no-deprecation\" payload"
+    "firebase:check-env": "node scripts/firebase-migration/check-env.mjs",
+    "firebase:set-admin": "node scripts/set-admin.mjs",
+    "firebase:deploy-rules": "firebase deploy --config firebase/firebase.json --only firestore:rules,firestore:indexes --project steady-within"
   },
   "dependencies": {
-    "@payloadcms/figma": "1.0.0-beta.4",
-    "@payloadcms/next": "4.0.0-beta.11",
-    "@payloadcms/plugin-cloud-storage": "4.0.0-beta.11",
-    "@payloadcms/plugin-mcp": "4.0.0-beta.11",
-    "@payloadcms/richtext-lexical": "4.0.0-beta.11",
-    "@payloadcms/translations": "4.0.0-beta.11",
-    "@payloadcms/ui": "4.0.0-beta.11",
-    "graphql": "^16.8.1",
+    "exceljs": "^4.4.0",
+    "firebase-admin": "^14.6.0",
     "html-react-parser": "^5.2.10",
-    "monaco-editor": "0.55.1",
+    "lucide-react": "^1.91.0",
     "next": "16.4.6",
-    "payload": "4.0.0-beta.11",
     "react": "19.3.1",
-    "react-dom": "19.3.1",
-    "sharp": "^0.35.4"
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.0.0",
@@ -40,14 +36,14 @@
     "typescript": "6.0.3"
   },
   "engines": {
-    "node": "^24.22.3 || >=26.13.1",
-    "pnpm": "^9 || ^10 || ^11"
+    "node": "24.x",
+    "pnpm": "^10"
   },
   "pnpm": {
     "onlyBuiltDependencies": [
-      "sharp",
       "esbuild",
       "unrs-resolver"
     ]
-  }
+  },
+  "packageManager": "pnpm@10.34.3"
 }

@@ -1,3 +1,4 @@
+import { pageMetadata } from '@/lib/seo'
 import { PolicyPage } from '@/components/PolicyPage'
 
 export default function TermsPage() {
@@ -38,3 +39,5 @@ export default function TermsPage() {
     </PolicyPage>
   )
 }
+
+export const metadata = pageMetadata('/terms', 'Terms and Conditions | Steady Within', 'The terms that apply to using Steady Within and joining its classes.')

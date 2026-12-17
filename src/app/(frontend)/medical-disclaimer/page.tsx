@@ -1,3 +1,4 @@
+import { pageMetadata } from '@/lib/seo'
 import { PolicyPage } from '@/components/PolicyPage'
 
 export default function MedicalDisclaimerPage() {
@@ -34,3 +35,5 @@ export default function MedicalDisclaimerPage() {
     </PolicyPage>
   )
 }
+
+export const metadata = pageMetadata('/medical-disclaimer', 'Medical Disclaimer | Steady Within', 'Important medical information to read before joining Steady Within classes.')

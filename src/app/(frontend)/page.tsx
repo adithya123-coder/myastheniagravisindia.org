@@ -1,3 +1,4 @@
+import { pageMetadata, siteUrl } from '@/lib/seo'
 import Image from 'next/image'
 import Link from 'next/link'
 
@@ -16,6 +17,7 @@ const classPrinciples = [
 export default function HomePage() {
   return (
     <main>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Steady Within', url: siteUrl }).replace(/</g, '\\u003c') }} />
       <section className="hero-section">
         <div className="mx-auto grid max-w-[1240px] items-center gap-10 px-5 py-12 md:min-h-[680px] md:grid-cols-[0.88fr_1.12fr] md:py-16 lg:px-8">
           <div className="relative z-10 reveal-up">
@@ -163,8 +165,8 @@ export default function HomePage() {
             Ready to begin your guided movement journey?
           </h2>
           <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-white/70">
-            Review the safety check, choose a verified class package, and continue to secure UPI
-            payment.
+            Review the safety check, choose a class package, and complete your registration. No online
+            payment is required.
           </p>
           <Link href="/register" className="button mt-8 bg-white text-[#284c3c] hover:bg-[#edf2ec]">
             Join Our Classes
@@ -180,3 +182,5 @@ export default function HomePage() {
     </main>
   )
 }
+
+export const metadata = pageMetadata('/', 'Steady Within | MG-Aware Guided Movement', 'Myasthenia Gravis awareness and supervised gentle movement class registration.')

@@ -1,0 +1,70 @@
+rules_version = '2';
+
+// Steady Within production rules. Deploy explicitly with `pnpm firebase:deploy-rules`.
+// Principles:
+//  * Every write goes through server routes using the Firebase Admin SDK, which bypasses
+//    these rules. Clients never write to Firestore directly.
+//  * Administrator access is a custom claim set only by the Admin SDK.
+//  * Medical and consent answers live in a separate document readable by administrators only.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return signedIn() && request.auth.token.admin == true
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == 'myastheniagravisindia@gmail.com';
+    }
+
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    // Account profile: the owner (or an administrator) may read it. Changes go through the server.
+    match /users/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow write: if false;
+    }
+
+    // Registrations: contact and workflow data. Owners can read their own; admins can read all.
+    match /registrations/{registrationId} {
+      allow read: if isAdmin()
+        || (signedIn() && resource.data.customerUid == request.auth.uid);
+      allow write: if false;
+
+      // Medical, safety and consent answers: administrators only. Not readable by the owner
+      // through the client, and never writable by any client.
+      match /private/{docId} {
+        allow read: if isAdmin();
+        allow write: if false;
+      }
+    }
+
+    // Published class packages are public; inactive ones are visible to administrators only.
+    // Queries must filter on active == true to be allowed for the public.
+    match /classPackages/{packageId} {
+      allow read: if resource.data.active == true || isAdmin();
+      allow write: if false;
+    }
+
+    // Payment records: administrators only, written by the server after verification.
+    match /payments/{paymentId} {
+      allow read: if isAdmin();
+      allow write: if false;
+    }
+
+    // Public site settings (trainer name, phone, notice).
+    match /siteSettings/{docId} {
+      allow read: if docId == 'public';
+      allow write: if false;
+    }
+
+    // Migration bookkeeping and everything else: no client access.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

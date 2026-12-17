@@ -1,3 +1,4 @@
+import { pageMetadata } from '@/lib/seo'
 import Link from 'next/link'
 
 const symptoms = [
@@ -235,3 +236,5 @@ export default function AboutMGPage() {
     </main>
   )
 }
+
+export const metadata = pageMetadata('/about-mg', 'About Myasthenia Gravis | Steady Within', 'Read about Myasthenia Gravis and MG awareness from Steady Within.')

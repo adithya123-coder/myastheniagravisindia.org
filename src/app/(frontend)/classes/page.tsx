@@ -1,3 +1,4 @@
+import { pageMetadata } from '@/lib/seo'
 import Image from 'next/image'
 import Link from 'next/link'
 
@@ -128,3 +129,5 @@ export default function ClassesPage() {
     </main>
   )
 }
+
+export const metadata = pageMetadata('/classes', 'Gentle Movement Classes | Steady Within', 'View Steady Within class packages for supervised, MG-aware gentle movement.')

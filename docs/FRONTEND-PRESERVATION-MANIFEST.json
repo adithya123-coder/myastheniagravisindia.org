@@ -1,0 +1,245 @@
+{
+  "purpose": "Evidence of frontend preservation while migrating the application backend from Figma Make/Payload to Firebase.",
+  "sourceArchive": "steady-within-whatsapp-corrected.zip",
+  "sourceArchiveSha256": "b70d662df435bf2db16af870caf2d42514d67e9ececdb2c44045177582df32a9",
+  "comparison": "SHA-256 of source archive entries against the prepared project worktree.",
+  "summary": {
+    "unchangedFrontendFiles": 46,
+    "changedFrontendFiles": 16,
+    "removedSourceFiles": 2,
+    "newFrontendFiles": 0,
+    "stylesheetsByteIdentical": true,
+    "publicAssetsByteIdentical": true,
+    "componentFilesByteIdentical": true
+  },
+  "unchangedFiles": [
+    {
+      "path": "public/favicon.svg",
+      "sha256": "84856b1fa530b1ef445f1ea2c8eba3fe6518f6f90f8ef21f15177644ddeaeac5"
+    },
+    {
+      "path": "public/images/gentle-class.png",
+      "sha256": "a92785b9e349640590fd309e98c4da5346efeb29aabdb74704b4fc7c250fc1a0"
+    },
+    {
+      "path": "public/images/guided-movement.png",
+      "sha256": "d60cd759a8429dc2c79436bb3785d01dc0372a68c65074499b11d21f6f5d759a"
+    },
+    {
+      "path": "src/components/account/WhatsAppConsentManager.tsx",
+      "sha256": "0c0a4fe387afb11d61767bdbd22c89f03a6ac18d06c41269507751d194727f43"
+    },
+    {
+      "path": "src/components/KeyEventGuard.tsx",
+      "sha256": "732ce53be848c35a59a4eafb154fba01501d0c502ef243d3b59b27307f9d1843"
+    },
+    {
+      "path": "src/components/Footer.tsx",
+      "sha256": "22c3ca66cfc5fc0bf5b80c2cba05e9e6dd0412b00026c7400517a61dc6592f39"
+    },
+    {
+      "path": "src/components/SignOutButton.tsx",
+      "sha256": "1f2178777ab97d878c68f4713a3a59709b1a90476162afd1f9adc942fb436866"
+    },
+    {
+      "path": "src/components/PackageList.tsx",
+      "sha256": "ac651ec4d9cd93907fd9a885598dbf39573a8f345de50dad60c2762f3a7e9239"
+    },
+    {
+      "path": "src/components/admin/ui.tsx",
+      "sha256": "bb3c7e303ad5da7fe63181d94063c43ddc6ea25e43ddf8823afbfa6b908b766d"
+    },
+    {
+      "path": "src/components/admin/RegistrationActions.tsx",
+      "sha256": "6c92c65b79641565c3c0c4c2dff56c5838f6cdd1fc22ebda77f85a4a75f9b58b"
+    },
+    {
+      "path": "src/components/admin/AdminShell.tsx",
+      "sha256": "5a8603525ee11f2751caaf876f482a541092c86c0ed82ddb9b6724a288439d88"
+    },
+    {
+      "path": "src/components/admin/PackageForm.tsx",
+      "sha256": "098f1bf4257109d59d6ad0b35474202a930e1c5aac36bbe9bff460b46887ea34"
+    },
+    {
+      "path": "src/components/admin/CopyButton.tsx",
+      "sha256": "1f65ad8d98434edc9d7011add386e14032f4972a0c89cab7ab773cd4b7f51c7d"
+    },
+    {
+      "path": "src/components/RegistrationForm.tsx",
+      "sha256": "0d4d0ffcfb94033f231bb1979261254316643fe0ffd5c6059f990da0f9d5250b"
+    },
+    {
+      "path": "src/components/ResetPasswordForm.tsx",
+      "sha256": "03b82886ef4e7f966b153d19047489b1791046c15822a9d7b259793d9fd8c31b"
+    },
+    {
+      "path": "src/components/Header.tsx",
+      "sha256": "9891f436b299d2f3a10b79b0e0ac0b6174d432b33ee7a87974514019e71898fb"
+    },
+    {
+      "path": "src/components/PolicyPage.tsx",
+      "sha256": "d72e5c6a6788deb3bfb4804bb211e6eddf192cf2cc76f21ed84e78a2fe956779"
+    },
+    {
+      "path": "src/components/PublicOnly.tsx",
+      "sha256": "e01b0de8d107837ffb329d690cf476d4f0ac713ce111f90edb1ce7f43ae8a919"
+    },
+    {
+      "path": "src/components/LoginForm.tsx",
+      "sha256": "b25cf7cb578d205c68d09db2b6d01ddeaaffe0c98a16234e84832d7d01b92e27"
+    },
+    {
+      "path": "src/app/(frontend)/reset-password/page.tsx",
+      "sha256": "446a8054e78edd136bbc5e5b29866881dbbe752bd7fd781d738085b2ee028836"
+    },
+    {
+      "path": "src/app/(frontend)/classes/page.tsx",
+      "sha256": "01e94146f7d5e0df7a387ad300ab2c5ac27397f309b26e83076b84515cc724cd"
+    },
+    {
+      "path": "src/app/(frontend)/registration-confirmed/[code]/page.tsx",
+      "sha256": "4927ed7be66d4d6cc8d7bf54d5c46fce4ea35f34593cb0494f92376f6863845c"
+    },
+    {
+      "path": "src/app/(frontend)/medical-disclaimer/page.tsx",
+      "sha256": "947295d83a38c50c8623cd11cef7d2f2f9beda3761244c309f846b0f5a3cfb3e"
+    },
+    {
+      "path": "src/app/(frontend)/styles.css",
+      "sha256": "3b71bb3f4e721ce50cf73221daa40aeedd14e0a9f00606f0dabed0a16ca0ef9e"
+    },
+    {
+      "path": "src/app/(frontend)/about-mg/page.tsx",
+      "sha256": "0618c38d611833af3718d05ffd0e80268bcfddf16eb41cc722c3f629b3e595c1"
+    },
+    {
+      "path": "src/app/(frontend)/not-found.tsx",
+      "sha256": "860ee360433d7d61ea7e35851b0d7889614dedb4fd0eff966a8b2e5358368e4b"
+    },
+    {
+      "path": "src/app/(frontend)/privacy/page.tsx",
+      "sha256": "4521413852a2807582a19436fa6fe277fd1625dab4a9bfcda0fe3749dabc7307"
+    },
+    {
+      "path": "src/app/(frontend)/api/admin/packages/[id]/route.ts",
+      "sha256": "44ee910d339d6c056f46a8007a2c35a20cf8ec5446b291de3df16674e3ad6eba"
+    },
+    {
+      "path": "src/app/(frontend)/api/admin/packages/route.ts",
+      "sha256": "a33c91977f123c1c3dacbb6892b020f73ceaece178addf26d5a22394c5a74c46"
+    },
+    {
+      "path": "src/app/(frontend)/api/admin/registrations/[id]/route.ts",
+      "sha256": "817d1fb957dcc20afd5ff2a239c826ac08cde2dcd06274bb3092f5551890b266"
+    },
+    {
+      "path": "src/app/(frontend)/admin-dashboard/payments/page.tsx",
+      "sha256": "97ea0d850fb15c476d1a70820eee6d9c24ef099ac61ce0aa4861ff76b82ab5d6"
+    },
+    {
+      "path": "src/app/(frontend)/admin-dashboard/classes/page.tsx",
+      "sha256": "1e500ac970e4c8bd5879d0b64747f7decf459a45418c7fdb428c7f0e0069360d"
+    },
+    {
+      "path": "src/app/(frontend)/admin-dashboard/packages/page.tsx",
+      "sha256": "5e1759ae32c78f4e186d0de603808e5ef29873a10f088aa6e63f5c1da63cb671"
+    },
+    {
+      "path": "src/app/(frontend)/admin-dashboard/loading.tsx",
+      "sha256": "5a0cb1b8e6e96d82b688ff96282ea6814d706b568aae6c5f1663bc464b84baba"
+    },
+    {
+      "path": "src/app/(frontend)/admin-dashboard/reports/page.tsx",
+      "sha256": "7b1ee2e6c2266bf9add38fa9c828cfe4bbbb012352487d7b3eb636f07762c0f8"
+    },
+    {
+      "path": "src/app/(frontend)/admin-dashboard/layout.tsx",
+      "sha256": "68c346db787199030162a399e42352b78167bd43b839a2b6c3e0d396c677bfdc"
+    },
+    {
+      "path": "src/app/(frontend)/admin-dashboard/participants/page.tsx",
+      "sha256": "5eb51390c519fab834147a97dceb51f49c10abc13dca9f82948f699e5ea76eb2"
+    },
+    {
+      "path": "src/app/(frontend)/admin-dashboard/registrations/[id]/page.tsx",
+      "sha256": "7dbb68802a1c6f7477caa177976432447fa3680202c2746cea9cbf62f97cf0f6"
+    },
+    {
+      "path": "src/app/(frontend)/admin-dashboard/registrations/page.tsx",
+      "sha256": "287d48ab1eca6a37de09296a63960d43c6454b86d83d9bf9e4b9ac9f59207c43"
+    },
+    {
+      "path": "src/app/(frontend)/admin-dashboard/settings/page.tsx",
+      "sha256": "d3cced8fc5781f09e767a84e99e52bf72858072188251b14e2725f1d546b2b32"
+    },
+    {
+      "path": "src/app/(frontend)/admin-dashboard/page.tsx",
+      "sha256": "dbdd26a93e5beeb5071eca8de3629e9ac5fd633244132642becda04b82b98b46"
+    },
+    {
+      "path": "src/app/(frontend)/register/page.tsx",
+      "sha256": "a99ed7429357caa6d478d084aecd615c9c351e2db87987d6680442257c8baf68"
+    },
+    {
+      "path": "src/app/(frontend)/login/page.tsx",
+      "sha256": "abdc57ebcbfbea436a5b514a8d0a3440a6333de585f17bd7b7001afed7aa22dd"
+    },
+    {
+      "path": "src/app/(frontend)/refund-policy/page.tsx",
+      "sha256": "d2eb0847a1bb99647e061ad16616d13c00355b70401039548458ce1145a957e3"
+    },
+    {
+      "path": "src/app/(frontend)/terms/page.tsx",
+      "sha256": "f6236a3c699334c4bef075848d22bdf7d50fc7d19bcd5a3288a469d735319a0f"
+    },
+    {
+      "path": "src/app/(frontend)/page.tsx",
+      "sha256": "e88b1baca57aede69b37ea149aff084ed80aca7e79dc53314358878bb6faf221"
+    }
+  ],
+  "modifiedPageFiles_importsOnly": [
+    {
+      "path": "src/app/(frontend)/account/page.tsx",
+      "sourceSha256": "5014524e6926ab4115779433c34e2de9e2b3ac0eae2dc089cb4c7a1515c747ac",
+      "currentSha256": "e12f04c3f84d430f4762fecb11569a6413c5eef87e9384766b5776436f2550b6"
+    },
+    {
+      "path": "src/app/(frontend)/admin-dashboard/whatsapp/page.tsx",
+      "sourceSha256": "34e2f5c6db3322fd84a89929a2a01111bf6b4b21cc0d32983a4a13ef7a383117",
+      "currentSha256": "a7afd0ba4ddd7632b49e1e45e9e0de8fe687933e93a855f3fa73de8a2dd1a4a0"
+    },
+    {
+      "path": "src/app/(frontend)/layout.tsx",
+      "sourceSha256": "417868483fb331bda1bc26a60bc7998507aa4528e052d359637297fdc4b16e96",
+      "currentSha256": "c7e43afbc9465e9ac891ff3e07fa075697d1fc6991c9571623cfe1872c55d637"
+    }
+  ],
+  "modifiedApiFiles_backendIntegration": [
+    "src/app/(frontend)/api/account/reset-password/route.ts",
+    "src/app/(frontend)/api/account/signup/route.ts",
+    "src/app/(frontend)/api/account/whatsapp-consent/route.ts",
+    "src/app/(frontend)/api/account/login/route.ts",
+    "src/app/(frontend)/api/account/forgot-password/route.ts",
+    "src/app/(frontend)/api/account/logout/route.ts",
+    "src/app/(frontend)/api/payments/webhook/route.ts",
+    "src/app/(frontend)/api/payments/verify/route.ts",
+    "src/app/(frontend)/api/admin/registrations/export/route.ts",
+    "src/app/(frontend)/api/admin/continue/route.ts",
+    "src/app/(frontend)/api/admin/logout/route.ts",
+    "src/app/(frontend)/api/packages/route.ts",
+    "src/app/(frontend)/api/register/route.ts"
+  ],
+  "removedBackendOnlyFiles": [
+    "src/app/(frontend)/api/admin/backup-download/route.ts",
+    "src/app/(frontend)/.figma/make/[asset]/route.ts"
+  ],
+  "removedOtherBackendFiles": [],
+  "newFrontendFiles": [],
+  "notes": [
+    "The only changed non-API page modules are account/page.tsx (local Registration type import), admin-dashboard/whatsapp/page.tsx (local Where type import), and layout.tsx (replacement of Figma Make helper imports with local helper modules). Their rendered JSX and styling were retained.",
+    "Public assets, shared components and stylesheets are byte-identical to the supplied source ZIP.",
+    "API route changes are required backend changes and do not redesign the public frontend.",
+    "This manifest documents source preservation; it does not prove production functionality or deployment."
+  ]
+}

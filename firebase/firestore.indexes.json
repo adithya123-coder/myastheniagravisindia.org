@@ -1,0 +1,13 @@
+{
+  "indexes": [
+    { "collectionGroup": "registrations", "queryScope": "COLLECTION", "fields": [{ "fieldPath": "createdAt", "order": "DESCENDING" }] },
+    { "collectionGroup": "registrations", "queryScope": "COLLECTION", "fields": [{ "fieldPath": "selectedPackageId", "order": "ASCENDING" }, { "fieldPath": "createdAt", "order": "DESCENDING" }] },
+    { "collectionGroup": "registrations", "queryScope": "COLLECTION", "fields": [{ "fieldPath": "paymentStatus", "order": "ASCENDING" }, { "fieldPath": "createdAt", "order": "DESCENDING" }] },
+    { "collectionGroup": "registrations", "queryScope": "COLLECTION", "fields": [{ "fieldPath": "registrationStatus", "order": "ASCENDING" }, { "fieldPath": "createdAt", "order": "DESCENDING" }] },
+    { "collectionGroup": "registrations", "queryScope": "COLLECTION", "fields": [{ "fieldPath": "customerUid", "order": "ASCENDING" }, { "fieldPath": "createdAt", "order": "DESCENDING" }] },
+    { "collectionGroup": "registrations", "queryScope": "COLLECTION", "fields": [{ "fieldPath": "registrationCode", "order": "ASCENDING" }] },
+    { "collectionGroup": "classPackages", "queryScope": "COLLECTION", "fields": [{ "fieldPath": "active", "order": "ASCENDING" }, { "fieldPath": "price", "order": "ASCENDING" }] },
+    { "collectionGroup": "payments", "queryScope": "COLLECTION", "fields": [{ "fieldPath": "createdAt", "order": "DESCENDING" }] }
+  ],
+  "fieldOverrides": []
+}

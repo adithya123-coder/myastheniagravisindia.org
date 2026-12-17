@@ -1,8 +1,7 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { getPayload } from 'payload'
+import { getDB } from '@/lib/admin-data'
 
-import config from '@payload-config'
 
 export const dynamic = 'force-dynamic'
 
@@ -12,7 +11,7 @@ export default async function RegistrationConfirmedPage({
   const { code } = await params
   if (!/^[a-f0-9]{32}$/.test(code)) notFound()
 
-  const payload = await getPayload({ config })
+  const payload = await getDB()
   const result = await payload.find({
     collection: 'registrations',
     where: {

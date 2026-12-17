@@ -1,3 +1,5 @@
+import { Suspense } from 'react'
+
 import { LoginForm } from '@/components/LoginForm'
 
 export default function LoginPage() {
@@ -12,7 +14,9 @@ export default function LoginPage() {
             to register for classes.
           </p>
         </div>
-        <LoginForm />
+        <Suspense>
+          <LoginForm />
+        </Suspense>
       </div>
     </main>
   )

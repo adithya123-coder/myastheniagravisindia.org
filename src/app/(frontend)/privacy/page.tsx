@@ -1,3 +1,4 @@
+import { pageMetadata } from '@/lib/seo'
 import { PolicyPage } from '@/components/PolicyPage'
 
 export default function PrivacyPage() {
@@ -39,3 +40,5 @@ export default function PrivacyPage() {
     </PolicyPage>
   )
 }
+
+export const metadata = pageMetadata('/privacy', 'Privacy Policy | Steady Within', 'How Steady Within handles personal and health information.')

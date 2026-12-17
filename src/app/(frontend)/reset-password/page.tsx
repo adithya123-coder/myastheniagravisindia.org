@@ -5,9 +5,10 @@ import { ResetPasswordForm } from '@/components/ResetPasswordForm'
 export default async function ResetPasswordPage({
   searchParams,
 }: {
-  searchParams: Promise<{ token?: string }>
+  searchParams: Promise<{ token?: string; oobCode?: string }>
 }) {
-  const { token } = await searchParams
+  const params = await searchParams
+  const token = params.oobCode ?? params.token // oobCode: Firebase action link
 
   return (
     <main className="grid min-h-[calc(100vh-72px)] place-items-center bg-[#dce8dc] px-5 py-16">

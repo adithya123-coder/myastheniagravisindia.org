@@ -1,33 +1,20 @@
-import { getPayload } from 'payload'
-
-import config from '@payload-config'
 import { clean, readJSON } from '@/lib/account-validation'
-import { appAuth } from '@/lib/app-auth'
+import { sameOrigin, signIn, isAdminToken } from '@/lib/firebase/auth-server'
 
 export async function POST(request: Request) {
+  if (!sameOrigin(request)) return Response.json({ error: 'Forbidden.' }, { status: 403 })
   const input = await readJSON(request)
   const email = clean(input?.email).toLowerCase()
   const password = typeof input?.password === 'string' ? input.password : ''
-  if (!email || !password) {
-    return Response.json({ error: 'Enter your email and password.' }, { status: 400 })
-  }
+  if (!email || !password) return Response.json({ error: 'Enter your email and password.' }, { status: 400 })
 
-  const payload = await getPayload({ config })
   try {
-    const session = await payload.login({ collection: 'users', data: { email, password } })
-    if (!session.token || !session.user) throw new Error('No session')
-    await appAuth.setSession(session.token, session.exp)
-    await payload.update({
-      collection: 'users',
-      id: session.user.id,
-      data: { lastLoginAt: new Date().toISOString() },
-      overrideAccess: true,
+    const token = await signIn(email, password)
+    const administrator = isAdminToken(token)
+    return Response.json({ ok: true, redirect: administrator ? '/admin-dashboard' : '/account' }, {
+      headers: { 'Cache-Control': 'no-store' },
     })
-    return Response.json({ ok: true })
   } catch {
-    return Response.json(
-      { error: 'Incorrect email or password, or the account is temporarily locked.' },
-      { status: 401 },
-    )
+    return Response.json({ error: 'Incorrect email or password.' }, { status: 401 })
   }
 }

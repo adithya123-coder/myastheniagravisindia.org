@@ -1,3 +1,4 @@
+import { pageMetadata } from '@/lib/seo'
 import { PolicyPage } from '@/components/PolicyPage'
 
 export default function RefundPolicyPage() {
@@ -33,3 +34,5 @@ export default function RefundPolicyPage() {
     </PolicyPage>
   )
 }
+
+export const metadata = pageMetadata('/refund-policy', 'Refund Policy | Steady Within', 'Refund and cancellation terms for Steady Within classes.')

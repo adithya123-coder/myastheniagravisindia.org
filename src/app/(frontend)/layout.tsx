@@ -2,9 +2,12 @@ import React from 'react'
 import type { Metadata } from 'next'
 import Script from 'next/script'
 import { Footer } from '@/components/Footer'
+import { KeyEventGuard } from '@/components/KeyEventGuard'
+import { PublicOnly } from '@/components/PublicOnly'
 import { Header } from '@/components/Header'
-import { BodyCustomCode, renderHeadCustomCode } from '@/lib/make-custom-code'
-import { makeSiteSettings, sanitizeHtmlAttribute } from '@/lib/make-site-settings'
+import { BodyCustomCode, renderHeadCustomCode } from '@/lib/custom-code'
+import { makeSiteSettings, sanitizeHtmlAttribute } from '@/lib/site-settings'
+import { siteUrl } from '@/lib/seo'
 import './styles.css'
 
 const defaultTitle = 'Steady Within | MG-Aware Guided Movement'
@@ -17,7 +20,7 @@ const socialImage = makeSiteSettings.openGraph?.image
 const googleAnalyticsId = sanitizeHtmlAttribute(makeSiteSettings.analytics?.googleAnalyticsId)
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
+  metadataBase: new URL(siteUrl),
   title,
   description,
   robots: makeSiteSettings.robots?.index === false ? { follow: false, index: false } : undefined,
@@ -47,6 +50,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {renderHeadCustomCode(customScripts?.headEnd, 'head-end')}
       </head>
       <body className="min-h-screen bg-[#f8f7f2] text-[#292e2b] antialiased">
+        <KeyEventGuard />
         <BodyCustomCode html={customScripts?.bodyStart} />
         {addBypassLinks && (
           <a className="figma-bypass-link" href="#root">
@@ -54,9 +58,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </a>
         )}
         <div id="root" tabIndex={-1}>
-          <Header />
+          <PublicOnly>
+            <Header />
+          </PublicOnly>
           {children}
-          <Footer />
+          <PublicOnly>
+            <Footer />
+          </PublicOnly>
         </div>
         {googleAnalyticsId && (
           <>

@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useRouter } from 'next/navigation'
+import { useRouter, useSearchParams } from 'next/navigation'
 import { useState } from 'react'
 
 type Mode = 'login' | 'signup' | 'forgot'
@@ -12,8 +12,15 @@ const copy: Record<Mode, { button: string; busy: string }> = {
   forgot: { button: 'Send Reset Link', busy: 'Sending…' },
 }
 
+// Only same-site destinations the login flow is meant to return to.
+function safeNext(value: string | null) {
+  if (!value || value.includes('\\') || value.startsWith('//')) return null
+  return value === '/register' || value.startsWith('/register?') ? value : null
+}
+
 export function LoginForm() {
   const router = useRouter()
+  const next = safeNext(useSearchParams().get('next'))
   const [mode, setMode] = useState<Mode>('login')
   const [message, setMessage] = useState('')
   const [isError, setIsError] = useState(false)
@@ -41,7 +48,11 @@ export function LoginForm() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(Object.fromEntries(form)),
       })
-      const result = (await response.json()) as { error?: string; message?: string }
+      const result = (await response.json()) as {
+        error?: string
+        message?: string
+        redirect?: string
+      }
       if (!response.ok) {
         setIsError(true)
         setMessage(result.error ?? 'Something went wrong. Please try again.')
@@ -52,7 +63,9 @@ export function LoginForm() {
         setMessage(result.message ?? 'If an account exists, a reset link has been sent.')
         return
       }
-      router.push('/account')
+      // Administrators keep their server-chosen dashboard; customers return to their intent.
+      const customerHome = !result.redirect || result.redirect === '/account'
+      router.push(customerHome ? (next ?? '/account') : result.redirect!)
       router.refresh()
     } catch {
       setIsError(true)

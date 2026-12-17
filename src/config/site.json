@@ -1,0 +1,10 @@
+{
+  "description": "Educates people living with myasthenia gravis and helps them explore supervised movement classes, register, and complete secure UPI payments.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
