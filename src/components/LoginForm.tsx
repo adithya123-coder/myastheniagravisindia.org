@@ -64,9 +64,15 @@ export function LoginForm() {
         return
       }
       // Administrators keep their server-chosen dashboard; customers return to their intent.
-      const customerHome = !result.redirect || result.redirect === '/account'
-      router.push(customerHome ? (next ?? '/account') : result.redirect!)
-      router.refresh()
+     // Administrators go to their dashboard.
+// Normal customers go directly to class registration.
+const destination =
+  result.redirect === '/admin-dashboard'
+    ? '/admin-dashboard'
+    : next ?? '/register'
+
+router.push(destination)
+router.refresh()
     } catch {
       setIsError(true)
       setMessage('We could not reach the server. Please try again.')

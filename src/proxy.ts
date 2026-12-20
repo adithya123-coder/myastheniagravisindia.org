@@ -14,7 +14,7 @@ export function proxy(request: NextRequest) {
   }
 
   if (!request.cookies.get('__session')?.value) {
-    return NextResponse.redirect(new URL('/login', request.url))
+    return NextResponse.redirect(new URL('/admin-access', request.url))
   }
   return NextResponse.next()
 }

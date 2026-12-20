@@ -8,7 +8,6 @@ const links = [
   { href: '/', label: 'Home' },
   { href: '/about-mg', label: 'About MG' },
   { href: '/classes', label: 'Classes' },
-  { href: '/login', label: 'Login' },
 ]
 
 export function Header() {
@@ -44,6 +43,12 @@ export function Header() {
               {link.label}
             </Link>
           ))}
+          <Link
+            href="/admin-access"
+            className="rounded-full border border-[#284c3c]/30 px-5 py-2.5 text-sm font-semibold text-[#284c3c] transition-colors hover:bg-[#dce8dc]"
+          >
+            Admin
+          </Link>
           <Link href="/register" className="button button-primary !min-h-11 !px-5">
             Register
           </Link>
@@ -72,6 +77,13 @@ export function Header() {
                 {link.label}
               </Link>
             ))}
+            <Link
+              href="/admin-access"
+              onClick={() => setOpen(false)}
+              className="rounded-xl px-4 py-3 text-base font-semibold text-[#284c3c] hover:bg-[#dce8dc]"
+            >
+              Admin
+            </Link>
             <Link
               href="/register"
               onClick={() => setOpen(false)}

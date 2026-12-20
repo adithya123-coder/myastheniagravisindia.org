@@ -4,7 +4,6 @@ const footerLinks = [
   ['Home', '/'],
   ['About MG', '/about-mg'],
   ['Classes', '/classes'],
-  ['Login', '/login'],
   ['Privacy Policy', '/privacy'],
   ['Terms', '/terms'],
   ['Medical Disclaimer', '/medical-disclaimer'],
