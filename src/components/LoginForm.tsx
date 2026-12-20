@@ -25,6 +25,7 @@ export function LoginForm() {
   const [message, setMessage] = useState('')
   const [isError, setIsError] = useState(false)
   const [busy, setBusy] = useState(false)
+  const [showPassword, setShowPassword] = useState(false)
 
   function switchMode(next: Mode) {
     setMode(next)
@@ -103,13 +104,60 @@ router.refresh()
         {mode !== 'forgot' && (
           <label className="field">
             <span>Password</span>
-            <input
-              name="password"
-              type="password"
-              required
-              minLength={mode === 'signup' ? 8 : 1}
-              autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
-            />
+
+            <div className="relative">
+              <input
+                name="password"
+                type={showPassword ? 'text' : 'password'}
+                required
+                minLength={mode === 'signup' ? 8 : 1}
+                autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
+                className="pr-12"
+              />
+
+              <button
+                type="button"
+                onClick={() => setShowPassword((value) => !value)}
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+                aria-pressed={showPassword}
+                className="absolute right-3 top-1/2 flex size-9 -translate-y-1/2 items-center justify-center rounded-full text-[#66786e] transition hover:bg-[#dce8dc] hover:text-[#284c3c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#284c3c]"
+              >
+                {showPassword ? (
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="21"
+                    height="21"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M3 3l18 18" />
+                    <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8" />
+                    <path d="M9.9 5.2A11.8 11.8 0 0 1 12 5c6.4 0 10 7 10 7a14.4 14.4 0 0 1-3.2 4.1" />
+                    <path d="M6.6 6.6C3.6 8.4 2 12 2 12s3.6 7 10 7c1.6 0 3-.4 4.3-1" />
+                  </svg>
+                ) : (
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="21"
+                    height="21"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                )}
+              </button>
+            </div>
+
             {mode === 'signup' && (
               <small className="mt-2 block text-xs text-[#718078]">At least 8 characters.</small>
             )}
