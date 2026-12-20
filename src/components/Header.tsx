@@ -3,12 +3,6 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useState } from 'react'
-import { SignOutButton } from '@/components/SignOutButton'
-
-type HeaderProps = {
-  isSignedIn: boolean
-  isAdmin: boolean
-}
 
 const links = [
   { href: '/', label: 'Home' },
@@ -16,26 +10,17 @@ const links = [
   { href: '/classes', label: 'Classes' },
 ]
 
-export function Header({ isSignedIn, isAdmin }: HeaderProps) {
+export function Header() {
   const [open, setOpen] = useState(false)
   const pathname = usePathname()
-
-  const logoutEndpoint = isAdmin
-    ? '/api/admin/logout'
-    : '/api/account/logout'
 
   return (
     <header className="sticky top-0 z-50 border-b border-[#284c3c]/10 bg-[#f8f7f2]/95 backdrop-blur-md">
       <div className="mx-auto flex h-[72px] max-w-[1240px] items-center justify-between px-5 lg:px-8">
-        <Link
-          href="/"
-          className="flex items-center gap-3"
-          onClick={() => setOpen(false)}
-        >
+        <Link href="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
           <span className="grid size-9 place-items-center rounded-full bg-[#284c3c] text-sm font-semibold text-white">
             MG
           </span>
-
           <span>
             <strong className="block font-serif text-[18px] leading-none text-[#284c3c]">
               Steady Within
@@ -46,7 +31,7 @@ export function Header({ isSignedIn, isAdmin }: HeaderProps) {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-6 md:flex" aria-label="Main navigation">
+        <nav className="hidden items-center gap-8 md:flex" aria-label="Main navigation">
           {links.map((link) => (
             <Link
               key={link.href}
@@ -58,40 +43,15 @@ export function Header({ isSignedIn, isAdmin }: HeaderProps) {
               {link.label}
             </Link>
           ))}
-
-          {!isSignedIn && (
-            <Link
-              href="/admin-access"
-              className="rounded-full border border-[#284c3c]/30 px-5 py-2.5 text-sm font-semibold text-[#284c3c] transition-colors hover:bg-[#dce8dc]"
-            >
-              Admin
-            </Link>
-          )}
-
-          {isAdmin && (
-            <Link
-              href="/admin-dashboard"
-              className="text-sm font-semibold text-[#284c3c] hover:underline"
-            >
-              Admin Dashboard
-            </Link>
-          )}
-
-          {!isAdmin && (
-            <Link
-              href="/register"
-              className="button button-primary !min-h-11 !px-5"
-            >
-              Register
-            </Link>
-          )}
-
-          {isSignedIn && (
-            <SignOutButton
-              endpoint={logoutEndpoint}
-              className="rounded-full border border-[#284c3c]/25 px-5 py-2.5 text-sm font-semibold text-[#284c3c] transition-colors hover:bg-[#dce8dc] disabled:opacity-50"
-            />
-          )}
+          <Link
+            href="/admin-access"
+            className="rounded-full border border-[#284c3c]/30 px-5 py-2.5 text-sm font-semibold text-[#284c3c] transition-colors hover:bg-[#dce8dc]"
+          >
+            Admin
+          </Link>
+          <Link href="/register" className="button button-primary !min-h-11 !px-5">
+            Register
+          </Link>
         </nav>
 
         <button
@@ -101,12 +61,9 @@ export function Header({ isSignedIn, isAdmin }: HeaderProps) {
           aria-label="Toggle navigation"
           onClick={() => setOpen((value) => !value)}
         >
-          <span className="text-xl leading-none">
-            {open ? '×' : '≡'}
-          </span>
+          <span className="text-xl leading-none">{open ? '×' : '≡'}</span>
         </button>
       </div>
-
       {open && (
         <nav className="border-t border-[#284c3c]/10 bg-[#f8f7f2] px-5 py-4 md:hidden">
           <div className="mx-auto grid max-w-[1240px] gap-1">
@@ -120,44 +77,20 @@ export function Header({ isSignedIn, isAdmin }: HeaderProps) {
                 {link.label}
               </Link>
             ))}
-
-            {!isSignedIn && (
-              <Link
-                href="/admin-access"
-                onClick={() => setOpen(false)}
-                className="rounded-xl px-4 py-3 text-base font-semibold text-[#284c3c] hover:bg-[#dce8dc]"
-              >
-                Admin
-              </Link>
-            )}
-
-            {isAdmin && (
-              <Link
-                href="/admin-dashboard"
-                onClick={() => setOpen(false)}
-                className="rounded-xl px-4 py-3 text-base font-semibold text-[#284c3c] hover:bg-[#dce8dc]"
-              >
-                Admin Dashboard
-              </Link>
-            )}
-
-            {!isAdmin && (
-              <Link
-                href="/register"
-                onClick={() => setOpen(false)}
-                className="button button-primary mt-2"
-              >
-                Register for Classes
-              </Link>
-            )}
-
-            {isSignedIn && (
-              <SignOutButton
-                endpoint={logoutEndpoint}
-                onSignedOut={() => setOpen(false)}
-                className="mt-2 w-full rounded-xl border border-[#284c3c]/20 px-4 py-3 text-left text-base font-semibold text-[#284c3c] hover:bg-[#dce8dc] disabled:opacity-50"
-              />
-            )}
+            <Link
+              href="/admin-access"
+              onClick={() => setOpen(false)}
+              className="rounded-xl px-4 py-3 text-base font-semibold text-[#284c3c] hover:bg-[#dce8dc]"
+            >
+              Admin
+            </Link>
+            <Link
+              href="/register"
+              onClick={() => setOpen(false)}
+              className="button button-primary mt-2"
+            >
+              Register for Classes
+            </Link>
           </div>
         </nav>
       )}

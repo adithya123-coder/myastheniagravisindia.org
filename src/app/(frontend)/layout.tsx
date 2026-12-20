@@ -5,7 +5,6 @@ import { Footer } from '@/components/Footer'
 import { KeyEventGuard } from '@/components/KeyEventGuard'
 import { PublicOnly } from '@/components/PublicOnly'
 import { Header } from '@/components/Header'
-import { appAuth } from '@/lib/app-auth'
 import { BodyCustomCode, renderHeadCustomCode } from '@/lib/custom-code'
 import { makeSiteSettings, sanitizeHtmlAttribute } from '@/lib/site-settings'
 import { siteUrl } from '@/lib/seo'
@@ -39,11 +38,10 @@ export const metadata: Metadata = {
     : undefined,
 }
 
-export default async function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   const language = sanitizeHtmlAttribute(makeSiteSettings.language) || 'en'
   const addBypassLinks = makeSiteSettings.accessibility?.addBypassLinks === true
   const customScripts = makeSiteSettings.customScripts
-  const user = await appAuth.getUser()
 
   return (
     <html lang={language}>
@@ -61,7 +59,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         )}
         <div id="root" tabIndex={-1}>
           <PublicOnly>
-            <Header isSignedIn={Boolean(user)} isAdmin={user?.role === 'admin'} />
+            <Header />
           </PublicOnly>
           {children}
           <PublicOnly>
