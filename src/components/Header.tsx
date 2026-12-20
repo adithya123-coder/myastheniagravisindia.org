@@ -10,9 +10,54 @@ const links = [
   { href: '/classes', label: 'Classes' },
 ]
 
-export function Header() {
+type HeaderUser = {
+  role: string | null
+} | null
+
+export function Header({ user }: { user: HeaderUser }) {
   const [open, setOpen] = useState(false)
+  const [signingOut, setSigningOut] = useState(false)
+  const [logoutError, setLogoutError] = useState('')
   const pathname = usePathname()
+
+  const isAdmin = user?.role === 'admin'
+  const accountHref = isAdmin ? '/admin-dashboard' : '/account'
+  const accountLabel = isAdmin ? 'Dashboard' : 'My Account'
+  const logoutEndpoint = isAdmin
+    ? '/api/admin/logout'
+    : '/api/account/logout'
+
+  async function handleSignOut() {
+    if (signingOut) return
+
+    setSigningOut(true)
+    setLogoutError('')
+    setOpen(false)
+
+    try {
+      const response = await fetch(logoutEndpoint, {
+        method: 'POST',
+        cache: 'no-store',
+      })
+
+      if (!response.ok) {
+        throw new Error('Sign-out request failed.')
+      }
+
+      window.location.assign('/')
+    } catch {
+      setLogoutError('Unable to sign out. Please try again.')
+      setSigningOut(false)
+    }
+  }
+
+  const linkClass = (href: string) =>
+    `text-sm font-semibold transition-colors hover:text-[#284c3c] ${
+      pathname === href ? 'text-[#284c3c]' : 'text-[#58635d]'
+    }`
+
+  const mobileLinkClass =
+    'rounded-xl px-4 py-3 text-base font-semibold text-[#33443b] hover:bg-[#dce8dc]'
 
   return (
     <header className="sticky top-0 z-50 border-b border-[#284c3c]/10 bg-[#f8f7f2]/95 backdrop-blur-md">
@@ -33,25 +78,45 @@ export function Header() {
 
         <nav className="hidden items-center gap-8 md:flex" aria-label="Main navigation">
           {links.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className={`text-sm font-semibold transition-colors hover:text-[#284c3c] ${
-                pathname === link.href ? 'text-[#284c3c]' : 'text-[#58635d]'
-              }`}
-            >
+            <Link key={link.href} href={link.href} className={linkClass(link.href)}>
               {link.label}
             </Link>
           ))}
-          <Link
-            href="/admin-access"
-            className="rounded-full border border-[#284c3c]/30 px-5 py-2.5 text-sm font-semibold text-[#284c3c] transition-colors hover:bg-[#dce8dc]"
-          >
-            Admin
-          </Link>
-          <Link href="/register" className="button button-primary !min-h-11 !px-5">
-            Register
-          </Link>
+
+          {user ? (
+            <>
+              <Link href={accountHref} className={linkClass(accountHref)}>
+                {accountLabel}
+              </Link>
+
+              {!isAdmin && (
+                <Link href="/register" className="button button-primary !min-h-11 !px-5">
+                  Register
+                </Link>
+              )}
+
+              <button
+                type="button"
+                onClick={handleSignOut}
+                disabled={signingOut}
+                className="rounded-full border border-[#284c3c]/30 px-5 py-2.5 text-sm font-semibold text-[#284c3c] transition-colors hover:bg-[#dce8dc] disabled:opacity-60"
+              >
+                {signingOut ? 'Signing out...' : 'Sign Out'}
+              </button>
+            </>
+          ) : (
+            <>
+              <Link
+                href="/admin-access"
+                className="rounded-full border border-[#284c3c]/30 px-5 py-2.5 text-sm font-semibold text-[#284c3c] transition-colors hover:bg-[#dce8dc]"
+              >
+                Admin
+              </Link>
+              <Link href="/register" className="button button-primary !min-h-11 !px-5">
+                Register
+              </Link>
+            </>
+          )}
         </nav>
 
         <button
@@ -64,35 +129,76 @@ export function Header() {
           <span className="text-xl leading-none">{open ? '×' : '≡'}</span>
         </button>
       </div>
+
       {open && (
-        <nav className="border-t border-[#284c3c]/10 bg-[#f8f7f2] px-5 py-4 md:hidden">
+        <nav className="border-t border-[#284c3c]/10 bg-[#f8f7f2] px-5 py-4 md:hidden" aria-label="Mobile navigation">
           <div className="mx-auto grid max-w-[1240px] gap-1">
             {links.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className="rounded-xl px-4 py-3 text-base font-semibold text-[#33443b] hover:bg-[#dce8dc]"
+                className={mobileLinkClass}
               >
                 {link.label}
               </Link>
             ))}
-            <Link
-              href="/admin-access"
-              onClick={() => setOpen(false)}
-              className="rounded-xl px-4 py-3 text-base font-semibold text-[#284c3c] hover:bg-[#dce8dc]"
-            >
-              Admin
-            </Link>
-            <Link
-              href="/register"
-              onClick={() => setOpen(false)}
-              className="button button-primary mt-2"
-            >
-              Register for Classes
-            </Link>
+
+            {user ? (
+              <>
+                <Link
+                  href={accountHref}
+                  onClick={() => setOpen(false)}
+                  className={mobileLinkClass}
+                >
+                  {accountLabel}
+                </Link>
+
+                {!isAdmin && (
+                  <Link
+                    href="/register"
+                    onClick={() => setOpen(false)}
+                    className="button button-primary mt-2"
+                  >
+                    Register for Classes
+                  </Link>
+                )}
+
+                <button
+                  type="button"
+                  onClick={handleSignOut}
+                  disabled={signingOut}
+                  className="mt-2 rounded-xl border border-[#284c3c]/30 px-4 py-3 text-left text-base font-semibold text-[#284c3c] hover:bg-[#dce8dc] disabled:opacity-60"
+                >
+                  {signingOut ? 'Signing out...' : 'Sign Out'}
+                </button>
+              </>
+            ) : (
+              <>
+                <Link
+                  href="/admin-access"
+                  onClick={() => setOpen(false)}
+                  className={mobileLinkClass}
+                >
+                  Admin
+                </Link>
+                <Link
+                  href="/register"
+                  onClick={() => setOpen(false)}
+                  className="button button-primary mt-2"
+                >
+                  Register for Classes
+                </Link>
+              </>
+            )}
           </div>
         </nav>
+      )}
+
+      {logoutError && (
+        <p role="alert" className="mx-auto max-w-[1240px] px-5 pb-3 text-sm text-[#8f332b] lg:px-8">
+          {logoutError}
+        </p>
       )}
     </header>
   )

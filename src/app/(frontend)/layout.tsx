@@ -4,7 +4,7 @@ import Script from 'next/script'
 import { Footer } from '@/components/Footer'
 import { KeyEventGuard } from '@/components/KeyEventGuard'
 import { PublicOnly } from '@/components/PublicOnly'
-import { Header } from '@/components/Header'
+import { AuthAwareHeader } from '@/components/AuthAwareHeader'
 import { BodyCustomCode, renderHeadCustomCode } from '@/lib/custom-code'
 import { makeSiteSettings, sanitizeHtmlAttribute } from '@/lib/site-settings'
 import { siteUrl } from '@/lib/seo'
@@ -59,7 +59,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         )}
         <div id="root" tabIndex={-1}>
           <PublicOnly>
-            <Header />
+            <AuthAwareHeader />
           </PublicOnly>
           {children}
           <PublicOnly>

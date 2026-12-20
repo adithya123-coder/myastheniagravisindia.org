@@ -98,7 +98,7 @@ export function AdminShell({ email, children }: { email: string; children: React
             <button
               onClick={logout}
               disabled={busy}
-              className="hidden items-center gap-2 rounded-full border border-[#284c3c]/25 px-4 py-2 text-sm text-[#284c3c] hover:bg-[#dce8dc]/60 sm:flex"
+              className="flex items-center gap-2 rounded-full border border-[#284c3c]/25 px-3 py-2 text-xs text-[#284c3c] hover:bg-[#dce8dc]/60 sm:px-4 sm:text-sm"
             >
               <LogOut size={16} /> Logout
             </button>
