@@ -123,6 +123,66 @@ export async function signIn(email: string, password: string) {
   }
 }
 
+/** Verify a Google Firebase ID token, create the normal HTTP-only session,
+ * and create or update the corresponding Firestore user profile.
+ */
+export async function signInWithGoogleIdToken(idToken: string) {
+  if (typeof idToken !== 'string' || idToken.length < 100 || idToken.length > 12_000) {
+    throw new Error('Invalid Google sign-in token.')
+  }
+
+  const claims = await adminAuth().verifyIdToken(idToken, true)
+  const firebaseInfo = claims.firebase as { sign_in_provider?: string } | undefined
+
+  if (
+    firebaseInfo?.sign_in_provider !== 'google.com' ||
+    claims.email_verified !== true ||
+    typeof claims.email !== 'string' ||
+    !claims.email.trim()
+  ) {
+    throw new Error('A verified Google account is required.')
+  }
+
+  await createSession(idToken)
+
+  try {
+    const email = claims.email.trim()
+    const profileRef = adminDb().collection('users').doc(claims.uid)
+    const existingProfile = await profileRef.get()
+    const existingData = existingProfile.data() ?? {}
+
+    const profileData: Record<string, unknown> = {
+      email,
+      emailLower: email.toLowerCase(),
+      lastLoginAt: FieldValue.serverTimestamp(),
+      updatedAt: FieldValue.serverTimestamp(),
+    }
+
+    if (!existingProfile.exists) {
+      Object.assign(profileData, {
+        legacyPayloadId: null,
+        mobile: null,
+        city: null,
+        createdAt: FieldValue.serverTimestamp(),
+      })
+    }
+
+    if (
+      !existingData.name &&
+      typeof claims.name === 'string' &&
+      claims.name.trim()
+    ) {
+      profileData.name = claims.name.trim()
+    }
+
+    await profileRef.set(profileData, { merge: true })
+
+    return claims
+  } catch (error) {
+    ;(await cookies()).delete(SESSION_COOKIE)
+    throw error
+  }
+}
 /** Public signup cannot grant roles or set administrator claims. */
 export async function signUp(
   name: string,

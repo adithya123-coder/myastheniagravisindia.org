@@ -2,6 +2,8 @@
 
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
+import { GoogleAuthProvider, signInWithPopup, signOut as signOutFirebase } from 'firebase/auth'
+import { clientAuth } from '@/lib/firebase/client'
 import { useState } from 'react'
 
 type Mode = 'login' | 'signup' | 'forgot'
@@ -32,6 +34,68 @@ export function LoginForm() {
     setMessage('')
   }
 
+  async function signInWithGoogle() {
+    setBusy(true)
+    setMessage('')
+    setIsError(false)
+
+    try {
+      const provider = new GoogleAuthProvider()
+      provider.setCustomParameters({ prompt: 'select_account' })
+
+      const credential = await signInWithPopup(clientAuth, provider)
+      const idToken = await credential.user.getIdToken()
+
+      const response = await fetch('/api/account/google-login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ idToken }),
+      })
+
+      const result = await response.json().catch(() => null) as {
+        error?: string
+        redirect?: string
+      } | null
+
+      if (!response.ok) {
+        await signOutFirebase(clientAuth).catch(() => undefined)
+        setIsError(true)
+        setMessage(result?.error ?? 'Google sign-in could not be completed. Please try again.')
+        return
+      }
+
+      const destination =
+        result?.redirect === '/admin-dashboard'
+          ? '/admin-dashboard'
+          : next ?? '/register'
+
+      router.push(destination)
+      router.refresh()
+    } catch (error) {
+      await signOutFirebase(clientAuth).catch(() => undefined)
+
+      const code =
+        typeof error === 'object' && error !== null && 'code' in error
+          ? String((error as { code: unknown }).code)
+          : ''
+
+      const friendlyMessage =
+        code === 'auth/unauthorized-domain'
+          ? 'This website domain is not authorized for Google sign-in. Add it under Firebase Authentication settings.'
+          : code === 'auth/popup-closed-by-user'
+            ? 'Google sign-in was cancelled.'
+            : code === 'auth/popup-blocked'
+              ? 'Your browser blocked the Google sign-in popup. Allow popups and try again.'
+              : code === 'auth/account-exists-with-different-credential'
+                ? 'An account with this email already uses another sign-in method. Sign in with that method first.'
+                : 'Google sign-in could not be completed. Please try again.'
+
+      setIsError(true)
+      setMessage(friendlyMessage)
+    } finally {
+      setBusy(false)
+    }
+  }
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
     setBusy(true)
@@ -184,6 +248,15 @@ router.refresh()
             <button type="button" onClick={() => switchMode('forgot')}>
               Forgot password?
             </button>
+            <button
+  type="button"
+  onClick={signInWithGoogle}
+  disabled={busy}
+  className="flex min-h-12 w-full items-center justify-center gap-3 rounded-xl border border-[#284c3c]/15 bg-white px-4 text-sm font-semibold text-[#284c3c] shadow-sm transition duration-200 hover:border-[#284c3c]/30 hover:bg-[#f7faf7] hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#284c3c]/30 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+>
+  <span className="text-xl font-bold text-[#4285F4]">G</span>
+  <span>{busy ? 'Connecting to Google…' : 'Continue with Google'}</span>
+</button>
             <button type="button" onClick={() => switchMode('signup')}>
               Create an account
             </button>
