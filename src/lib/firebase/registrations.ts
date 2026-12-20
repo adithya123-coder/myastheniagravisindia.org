@@ -3,6 +3,7 @@ import { createHash } from 'crypto'
 import { FieldValue } from 'firebase-admin/firestore'
 import { adminDb } from './admin'
 import { COLLECTIONS as C, REGISTRATION_PRIVATE_DOC_ID } from './types'
+import type { EmergencySymptoms } from './types'
 
 type Input = {
   uid: string
@@ -11,9 +12,9 @@ type Input = {
   email: string
   city: string
   packageId: string
-  emergencySymptoms: 'none'
-  medicalClearance: true
-  privacyConsent: true
+  emergencySymptoms: EmergencySymptoms
+  medicalClearance: boolean
+  privacyConsent: boolean
   whatsappConsent: boolean
   idempotencyKey: string
 }

@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto'
 import { createRegistration } from '@/lib/firebase/registrations'
 import { currentUser, sameOrigin, updateOwnProfile } from '@/lib/firebase/auth-server'
 import { isValidPhone, normalizePhone } from '@/lib/phone'
+import type { EmergencySymptoms } from '@/lib/firebase/types'
 
 type RegistrationInput = {
   fullName?: unknown
@@ -36,14 +37,22 @@ export async function POST(request: Request) {
   const email = authenticatedEmail
   const city = typeof input.city === 'string' ? input.city.trim() : ''
   const selectedPackage = typeof input.selectedPackage === 'string' ? input.selectedPackage.trim() : ''
-  const emergencySymptoms = typeof input.emergencySymptoms === 'string' ? input.emergencySymptoms : ''
+  const submittedSymptoms = typeof input.emergencySymptoms === 'string' ? input.emergencySymptoms : ''
+  const allowedSymptoms: readonly EmergencySymptoms[] = ['none', 'breathing', 'swallowing', 'weakness']
 
-  if (emergencySymptoms !== 'none') {
-    return Response.json({
-      urgent: true,
-      error: 'Breathing difficulty, severe swallowing problems, or rapidly worsening weakness require immediate medical attention. Call 112 in India.',
-    }, { status: 422 })
+  if (!allowedSymptoms.includes(submittedSymptoms as EmergencySymptoms)) {
+    return Response.json({ error: 'Select a valid symptom response.' }, { status: 400 })
   }
+
+  const emergencySymptoms = submittedSymptoms as EmergencySymptoms
+
+  if (typeof input.medicalClearance !== 'boolean') {
+    return Response.json({ error: 'Select your medical-clearance response.' }, { status: 400 })
+  }
+
+  const medicalClearance = input.medicalClearance
+
+
   if (input.medicalClearance !== true) return Response.json({ error: 'Please consult your treating neurologist before registering.' }, { status: 422 })
   if (input.privacyConsent !== true) return Response.json({ error: 'Privacy and class terms consent is required.' }, { status: 422 })
   if (fullName.length < 2 || fullName.length > 120 || city.length < 2 || city.length > 100) {
@@ -65,8 +74,8 @@ export async function POST(request: Request) {
       email,
       city,
       packageId: selectedPackage,
-      emergencySymptoms: 'none',
-      medicalClearance: true,
+      emergencySymptoms,
+      medicalClearance,
       privacyConsent: true,
       whatsappConsent: input.whatsappConsent === true,
       idempotencyKey,

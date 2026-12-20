@@ -43,15 +43,7 @@ export function RegistrationForm({
     setSubmitting(true)
     const form = new FormData(event.currentTarget)
     const emergencySymptoms = String(form.get('emergencySymptoms') ?? '')
-    if (emergencySymptoms !== 'none') {
-      setUrgent(true)
-      setStatus(
-        'Breathing difficulty, severe swallowing problems, or rapidly worsening weakness require immediate medical attention. Call 112 in India.',
-      )
-      setSubmitting(false)
-      inFlight.current = false
-      return
-    }
+
 
     const body = {
       fullName: form.get('fullName'),
@@ -60,7 +52,7 @@ export function RegistrationForm({
       city: form.get('city'),
       selectedPackage: form.get('selectedPackage'),
       emergencySymptoms,
-      medicalClearance: form.get('medicalClearance') === 'on',
+      medicalClearance: form.get('medicalClearance') === 'yes',
       privacyConsent: form.get('privacyConsent') === 'on',
       whatsappConsent,
       idempotencyKey: (idempotencyKey.current ||= crypto.randomUUID()),
@@ -248,8 +240,9 @@ export function RegistrationForm({
           <span>3</span> Safety check
         </div>
         <div className="safety-note">
-          This check is not a diagnosis. If symptoms are severe or worsening, enrollment pauses so
-          you can seek appropriate medical care.
+          This check is not a diagnosis. Your answers are securely stored for review by the
+          administrative team. Submitting this form does not confirm medical or class suitability.
+          Seek urgent medical care for emergency symptoms.
         </div>
         <label className="field mt-5">
           <span>Are you currently experiencing any of the following? *</span>
@@ -261,12 +254,13 @@ export function RegistrationForm({
             <option value="weakness">Rapidly worsening weakness</option>
           </select>
         </label>
-        <label className="check-field">
-          <input name="medicalClearance" type="checkbox" required />
-          <span>
-            I have discussed exercise suitability with my treating neurologist and have appropriate
-            medical clearance to participate.
-          </span>
+        <label className="field">
+          <span>Have you discussed exercise suitability with your treating neurologist and received medical clearance? *</span>
+          <select name="medicalClearance" required defaultValue="">
+            <option value="">Select an answer</option>
+            <option value="yes">Yes, I have medical clearance</option>
+            <option value="no">No, not yet</option>
+          </select>
         </label>
         <label className="check-field">
           <input name="privacyConsent" type="checkbox" required />

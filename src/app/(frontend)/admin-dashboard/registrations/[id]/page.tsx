@@ -23,6 +23,9 @@ export default async function RegistrationDetail({ params }: { params: Promise<{
   if (!r) notFound()
   const pkg = typeof r.selectedPackage === 'object' ? r.selectedPackage : null
   const status = regStatus(r)
+  const needsMedicalReview =
+    (Boolean(r.emergencySymptoms) && r.emergencySymptoms !== 'none') ||
+    r.medicalClearance === false
 
   return (
     <>
@@ -42,9 +45,18 @@ export default async function RegistrationDetail({ params }: { params: Promise<{
           <Row label="Timing">{pkg?.timing ?? '—'}</Row>
           <Row label="Description">{pkg?.description ?? '—'}</Row>
         </dl></Card>
-        <Card title="Medical and safety information"><dl>
-          <Row label="Medical clearance confirmed">{yes(r.medicalClearance)}</Row>
-          <Row label="Emergency symptoms selection">{r.emergencySymptoms ? (SYMPTOM_LABELS[r.emergencySymptoms] ?? r.emergencySymptoms) : '—'}</Row>
+        <Card title="Medical and safety review">
+          {needsMedicalReview && (
+            <div className="mb-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+              <strong>Administrator review recommended</strong>
+              <p className="mt-1">
+                Review the reported symptoms and medical clearance before confirming class suitability.
+              </p>
+            </div>
+          )}
+          <dl>
+          <Row label="Medical clearance confirmed">{typeof r.medicalClearance === 'boolean' ? yes(r.medicalClearance) : 'Not provided'}</Row>
+          <Row label="Emergency symptoms selection">{r.emergencySymptoms ? (SYMPTOM_LABELS[r.emergencySymptoms] ?? r.emergencySymptoms) : 'Not provided'}</Row>
         </dl>
           <p className="mt-3 text-xs text-[#718078]">Only fields collected by the registration form are shown. Confidential: do not share.</p>
         </Card>
