@@ -106,12 +106,6 @@ export function Header({ user }: { user: HeaderUser }) {
             </>
           ) : (
             <>
-              <Link
-                href="/admin-access"
-                className="rounded-full border border-[#284c3c]/30 px-5 py-2.5 text-sm font-semibold text-[#284c3c] transition-colors hover:bg-[#dce8dc]"
-              >
-                Admin
-              </Link>
               <Link href="/register" className="button button-primary !min-h-11 !px-5">
                 Register
               </Link>
@@ -175,13 +169,6 @@ export function Header({ user }: { user: HeaderUser }) {
               </>
             ) : (
               <>
-                <Link
-                  href="/admin-access"
-                  onClick={() => setOpen(false)}
-                  className={mobileLinkClass}
-                >
-                  Admin
-                </Link>
                 <Link
                   href="/register"
                   onClick={() => setOpen(false)}
