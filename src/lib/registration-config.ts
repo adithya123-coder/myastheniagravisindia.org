@@ -2,4 +2,4 @@
 export const paymentsEnabled = () => false
 
 export const WHATSAPP_COMMUNITY_URL =
-  'https://chat.whatsapp.com/EtUvtXwWD2h6Xtm5be8hh8?s=cl&p=a&iam=2'
+  'https://chat.whatsapp.com/IevgOPnxnIp4UKJCDKk7C7?s=cl&p=a&iam=2'
